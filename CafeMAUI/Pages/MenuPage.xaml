@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="CafeMAUI.Pages.MenuPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Menu">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem
+            IconImageSource="tab_cart.svg"
+            Text="Cart"
+            Order="Primary"
+            Priority="0"
+            Clicked="OnCartClicked" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,*" BackgroundColor="{StaticResource CafeBg}">
+        <VerticalStackLayout Padding="22,18,22,10" Spacing="10">
+            <Label Text="Menu" Style="{StaticResource CafeTitle}" />
+            <Label Text="Tap an item for details. Add to order for a quick interaction." Style="{StaticResource CafeTagline}" />
+
+            <Border BackgroundColor="{StaticResource CafeCard}" Stroke="{StaticResource CafeStroke}" StrokeShape="RoundRectangle 18" Padding="12,10">
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="12">
+                    <Entry x:Name="SearchEntry" Placeholder="Search latte, espresso, pastry…" TextChanged="OnSearchTextChanged" />
+                    <Button Grid.Column="1" Text="Reset" Style="{StaticResource CafeGhostButton}" Clicked="OnResetClicked" />
+                    <Label Grid.Row="1" Grid.ColumnSpan="2" x:Name="OrderHint" Text="Items go to your cart — open the Cart tab to review." FontSize="12" TextColor="{StaticResource CafeSubtleText}" />
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+
+        <CollectionView
+            Grid.Row="1"
+            x:Name="MenuCollection"
+            ItemsSource="{Binding Items}"
+            SelectionMode="Single"
+            SelectionChanged="OnSelectionChanged"
+            Margin="22,0,22,22">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="12" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource CafeCard}">
+                        <Grid ColumnDefinitions="84,*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="4" ColumnSpacing="12">
+                            <Border Grid.RowSpan="3"
+                                    BackgroundColor="{StaticResource Secondary}"
+                                    Stroke="{StaticResource CafeStroke}"
+                                    StrokeShape="RoundRectangle 18"
+                                    Padding="0"
+                                    HeightRequest="84"
+                                    WidthRequest="84"
+                                    VerticalOptions="Start">
+                                <Image
+                                    Source="{Binding ImageFile, TargetNullValue=coffee_hero.svg}"
+                                    Aspect="AspectFill"
+                                    HeightRequest="84"
+                                    WidthRequest="84" />
+                            </Border>
+
+                            <Label Grid.Column="1" Text="{Binding Name}" FontSize="16" TextColor="{StaticResource CafeText}" />
+                            <Label Grid.Column="2" Text="{Binding PriceLabel}" FontSize="14" TextColor="{StaticResource Primary}" HorizontalTextAlignment="End" />
+                            <Label Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding Description}" FontSize="13" TextColor="{StaticResource CafeSubtleText}" />
+                            <Grid Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" ColumnDefinitions="Auto,*" ColumnSpacing="12" Margin="0,10,0,0" VerticalOptions="Center">
+                                <Border
+                                    BackgroundColor="{StaticResource Secondary}"
+                                    Stroke="{StaticResource CafeStroke}"
+                                    StrokeShape="RoundRectangle 999"
+                                    Padding="14,8"
+                                    VerticalOptions="Center"
+                                    HorizontalOptions="Start"
+                                    MinimumWidthRequest="110">
+                                    <Label
+                                        Text="{Binding Category}"
+                                        FontSize="12"
+                                        TextColor="{StaticResource PrimaryDarkText}"
+                                        HorizontalTextAlignment="Center"
+                                        VerticalTextAlignment="Center"
+                                        HorizontalOptions="Fill"
+                                        VerticalOptions="Center"
+                                        LineBreakMode="TailTruncation" />
+                                </Border>
+                                <Button
+                                    Grid.Column="1"
+                                    Text="Cart"
+                                    ImageSource="icon_cart_add_light.svg"
+                                    Style="{StaticResource CafePillButton}"
+                                    HorizontalOptions="End"
+                                    VerticalOptions="Center"
+                                    Clicked="OnAddClicked"
+                                    CommandParameter="{Binding .}" />
+                            </Grid>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
+

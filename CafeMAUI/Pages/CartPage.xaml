@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="CafeMAUI.Pages.CartPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:CafeMAUI.Models"
+    Title="Cart">
+
+    <Grid RowDefinitions="Auto,*,Auto" BackgroundColor="{StaticResource CafeBg}">
+        <VerticalStackLayout Padding="22,18,22,10" Spacing="6">
+            <Label Text="Your cart" Style="{StaticResource CafeTitle}" />
+            <Label Text="Adjust quantities or place your order." Style="{StaticResource CafeTagline}" />
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="1" Margin="22,0,22,12">
+            <VerticalStackLayout x:Name="EmptyState" IsVisible="False" VerticalOptions="Center" Spacing="12">
+                <Label Text="Your cart is empty" FontSize="16" TextColor="{StaticResource CafeText}" HorizontalTextAlignment="Center" />
+                <Label Text="Browse the menu and tap Add to cart." FontSize="13" TextColor="{StaticResource CafeSubtleText}" HorizontalTextAlignment="Center" />
+                <Button Text="Go to Menu" Style="{StaticResource CafePillButton}" Clicked="OnGoToMenuClicked" HorizontalOptions="Center" />
+            </VerticalStackLayout>
+
+            <CollectionView
+                x:Name="CartCollection"
+                SelectionMode="None"
+                VerticalOptions="Fill">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="12" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:CartLine">
+                        <Border Style="{StaticResource CafeCard}">
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="8" ColumnSpacing="12">
+                                <Label Text="{Binding Name}" FontSize="16" TextColor="{StaticResource CafeText}" VerticalOptions="Center" />
+                                <Label Grid.Column="1" Text="{Binding LineTotal, StringFormat='RM {0:0.00}'}" FontSize="15" TextColor="{StaticResource Primary}" VerticalOptions="Center" HorizontalTextAlignment="End" />
+
+                                <Label Grid.Row="1" Grid.ColumnSpan="2"
+                                       FontSize="12"
+                                       TextColor="{StaticResource CafeSubtleText}"
+                                       Text="{Binding UnitPrice, StringFormat='Each RM {0:0.00}'}" />
+
+                                <Grid Grid.Row="2" Grid.ColumnSpan="2" ColumnDefinitions="Auto,Auto,Auto,*,Auto" ColumnSpacing="8" VerticalOptions="Center">
+                                    <ImageButton
+                                        Grid.Column="0"
+                                        Source="icon_minus.svg"
+                                        Style="{StaticResource CafeIconGhost}"
+                                        Clicked="OnMinusClicked"
+                                        CommandParameter="{Binding .}" />
+                                    <Border Grid.Column="1" BackgroundColor="{StaticResource Secondary}" Stroke="{StaticResource CafeStroke}" StrokeShape="RoundRectangle 12" Padding="14,8" VerticalOptions="Center" HorizontalOptions="Center" MinimumWidthRequest="48">
+                                        <Label Text="{Binding Quantity}" FontSize="16" TextColor="{StaticResource CafeText}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" HorizontalOptions="Fill" VerticalOptions="Center" />
+                                    </Border>
+                                    <ImageButton
+                                        Grid.Column="2"
+                                        Source="icon_plus.svg"
+                                        Style="{StaticResource CafeIconPrimary}"
+                                        Clicked="OnPlusClicked"
+                                        CommandParameter="{Binding .}" />
+                                    <Button
+                                        Grid.Column="4"
+                                        Text="Remove"
+                                        ImageSource="icon_trash.svg"
+                                        Style="{StaticResource CafeGhostButton}"
+                                        Clicked="OnRemoveClicked"
+                                        CommandParameter="{Binding .}"
+                                        ContentLayout="Left,10" />
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+
+        <Border Grid.Row="2" BackgroundColor="{StaticResource CafeCard}" Stroke="{StaticResource CafeStroke}" StrokeThickness="1" Padding="22,16" Margin="0,0,0,0">
+            <Grid RowDefinitions="Auto,Auto" RowSpacing="12">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Subtotal" FontSize="14" TextColor="{StaticResource CafeSubtleText}" VerticalOptions="Center" />
+                    <Label x:Name="SubtotalLabel" Grid.Column="1" Text="RM 0.00" FontSize="18" TextColor="{StaticResource CafeText}" VerticalOptions="Center" HorizontalTextAlignment="End" />
+                </Grid>
+                <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <Button
+                        Text="Clear cart"
+                        ImageSource="icon_broom.svg"
+                        Style="{StaticResource CafeGhostButton}"
+                        Clicked="OnClearClicked"
+                        ContentLayout="Left,10" />
+                    <Button
+                        Grid.Column="1"
+                        Text="Order now"
+                        ImageSource="icon_bag_check.svg"
+                        Style="{StaticResource CafePillButton}"
+                        Clicked="OnOrderNowClicked"
+                        ContentLayout="Left,10" />
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>

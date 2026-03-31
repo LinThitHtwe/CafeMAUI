@@ -1,0 +1,76 @@
+# .NET / Visual Studio / .NET MAUI
+
+## Build outputs
+**/bin/
+**/obj/
+**/TestResults/
+**/artifacts/
+
+## User-specific files
+*.user
+*.userosscache
+*.suo
+*.userprefs
+
+## Visual Studio / VS Code / JetBrains
+.vs/
+.vscode/
+.idea/
+*.sln.iml
+
+## Rider
+*.DotSettings.user
+
+## NuGet
+**/packages/
+*.nupkg
+*.snupkg
+**/project.lock.json
+**/project.assets.json
+**/project.packagespec.json
+
+## Logs / temp
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+
+## OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+## .NET MAUI / Xamarin platform-specific
+**/*.apk
+**/*.aab
+**/*.ipa
+**/*.app
+**/*.appx
+**/*.appxbundle
+**/*.msix
+**/*.msixbundle
+
+## Android
+**/android/bin/
+**/android/obj/
+**/*.keystore
+**/*.jks
+
+## iOS / macOS
+**/*.xcuserstate
+**/*.xcworkspace/xcuserdata/
+**/*.xcodeproj/xcuserdata/
+**/*.xcodeproj/project.xcworkspace/xcuserdata/
+
+## Resharper
+_ReSharper*/
+*.[Rr]e[Ss]harper
+
+## Coverage
+coverage/
+*.coverage
+*.coveragexml
+*.opencover.xml
+

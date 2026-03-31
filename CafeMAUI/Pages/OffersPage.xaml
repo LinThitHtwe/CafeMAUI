@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="CafeMAUI.Pages.OffersPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Offers">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem
+            IconImageSource="tab_cart.svg"
+            Text="Cart"
+            Order="Primary"
+            Priority="0"
+            Clicked="OnCartClicked" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,*" BackgroundColor="{StaticResource CafeBg}">
+        <VerticalStackLayout Padding="22,18,22,10" Spacing="10">
+            <Label Text="Offers" Style="{StaticResource CafeTitle}" />
+            <Label Text="Simple deals page with a clean “Claim” interaction." Style="{StaticResource CafeTagline}" />
+
+            <Border BackgroundColor="{StaticResource CafeCard}" Stroke="{StaticResource CafeStroke}" StrokeShape="RoundRectangle 18" Padding="14,12">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <Label x:Name="ClaimedLabel" Text="0 claimed today" FontSize="13" TextColor="{StaticResource CafeSubtleText}" VerticalOptions="Center"/>
+                    <Button Grid.Column="1" Text="Reset" Style="{StaticResource CafeGhostButton}" Clicked="OnResetClicked"/>
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+
+        <CollectionView
+            Grid.Row="1"
+            x:Name="OffersCollection"
+            ItemsSource="{Binding Items}"
+            Margin="22,0,22,22">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="12" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource CafeCard}">
+                        <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="6" ColumnSpacing="12">
+                            <Label Text="{Binding Title}" FontSize="16" TextColor="{StaticResource CafeText}" />
+                            <Border Grid.Column="1"
+                                    BackgroundColor="{StaticResource Secondary}"
+                                    Stroke="{StaticResource CafeStroke}"
+                                    StrokeShape="RoundRectangle 999"
+                                    Padding="10,6"
+                                    VerticalOptions="Start">
+                                <Label Text="{Binding Badge}" FontSize="12" TextColor="{StaticResource PrimaryDarkText}" />
+                            </Border>
+
+                            <Label Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Details}" FontSize="13" TextColor="{StaticResource CafeSubtleText}" />
+
+                            <Button Grid.Row="2"
+                                    Grid.ColumnSpan="2"
+                                    Text="{Binding ClaimLabel}"
+                                    Style="{StaticResource CafePillButton}"
+                                    Clicked="OnClaimClicked"
+                                    CommandParameter="{Binding .}" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
+

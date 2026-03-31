@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="CafeMAUI.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:CafeMAUI.Pages"
+    Title="Café Mellow">
+
+    <TabBar>
+        <ShellContent
+            Title="Home"
+            Icon="tab_home.svg"
+            ContentTemplate="{DataTemplate pages:HomePage}"
+            Route="home" />
+
+        <ShellContent
+            Title="Menu"
+            Icon="tab_menu.svg"
+            ContentTemplate="{DataTemplate pages:MenuPage}"
+            Route="menu" />
+
+        <ShellContent
+            Title="Cart"
+            Icon="tab_cart.svg"
+            ContentTemplate="{DataTemplate pages:CartPage}"
+            Route="cart" />
+
+        <ShellContent
+            Title="Offers"
+            Icon="tab_offers.svg"
+            ContentTemplate="{DataTemplate pages:OffersPage}"
+            Route="offers" />
+    </TabBar>
+
+</Shell>
